@@ -1,0 +1,78 @@
+/*
+ * Colour, type and motion tokens. Dark is the primary theme and light is its
+ * equal. Surfaces are flat: no gradients and no glows, just a few greys a
+ * step apart and one hairline.
+ */
+
+:root,
+[data-theme="dark"] {
+	--bg: #1c1c1e;
+	--bg-side: #161617;
+	--surface: #252527;
+	--surface-2: #2c2c2f;
+	--surface-hover: #303034;
+	--bubble: #2a2a2d;
+	--bubble-user: #ececee;
+	--on-bubble-user: #141416;
+	--fg: #ededef;
+	--fg-2: #a1a1a7;
+	--fg-3: #6e6e75;
+	--hair: rgb(255 255 255 / 0.07);
+	--hair-2: rgb(255 255 255 / 0.11);
+	--primary: #f2f2f3;
+	--on-primary: #111113;
+	--waiting: #f0a43a;
+	--news: #4c8dff;
+	--ok: #5fd08a;
+	--bad: #ff6b62;
+	--link: #7fb0ff;
+	--switch-on: #3b82f6;
+	--popover-shadow: 0 12px 32px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.08);
+	color-scheme: dark;
+}
+
+[data-theme="light"] {
+	--bg: #ffffff;
+	--bg-side: #f6f6f5;
+	--surface: #ffffff;
+	--surface-2: #f2f2f1;
+	--surface-hover: #ececea;
+	--bubble: #f1f1f0;
+	--bubble-user: #1d1d1f;
+	--on-bubble-user: #f7f7f8;
+	--fg: #18181b;
+	--fg-2: #5f5f66;
+	--fg-3: #9a9aa1;
+	--hair: rgb(0 0 0 / 0.07);
+	--hair-2: rgb(0 0 0 / 0.11);
+	--primary: #161618;
+	--on-primary: #ffffff;
+	--waiting: #c46a00;
+	--news: #2f6fe8;
+	--ok: #1e8e4e;
+	--bad: #d0342c;
+	--link: #2f6fe8;
+	--switch-on: #2f6fe8;
+	--popover-shadow: 0 12px 32px rgb(0 0 0 / 0.12), 0 0 0 1px rgb(0 0 0 / 0.08);
+	color-scheme: light;
+}
+
+@theme {
+	--font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+	--sidebar-width: 280px;
+	--panel-width: 340px;
+	--topbar-height: 60px;
+	--column: 740px;
+	--ease-out: cubic-bezier(0.22, 0.8, 0.26, 1);
+	--ease-spring: cubic-bezier(0.28, 1.4, 0.36, 1);
+	--ease-land: cubic-bezier(0.2, 0, 0, 1);
+	--fast: 140ms;
+	--medium: 220ms;
+	--radius-bubble: 18px;
+	--radius-card: 14px;
+	interpolate-size: allow-keywords;
+}

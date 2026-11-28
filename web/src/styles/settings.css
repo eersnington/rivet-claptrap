@@ -1,0 +1,421 @@
+/*
+ * The settings dialog: a nav of tabs beside one pane of grouped cards. Each
+ * card row has its label on the left and its control on the right.
+ */
+@layer components {
+	.settings-dialog {
+		position: relative;
+		display: grid;
+		grid-template-columns: 208px minmax(0, 1fr);
+		width: min(780px, 100%);
+		height: min(580px, 86vh);
+		overflow: hidden;
+		border-radius: 18px;
+		background: var(--surface);
+		box-shadow: var(--popover-shadow);
+		animation: rise 180ms var(--ease-out);
+	}
+
+	/* NAV */
+
+	.settings-nav {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding: 16px 10px;
+		background: var(--bg-side);
+		box-shadow: inset -1px 0 0 var(--hair);
+	}
+	.settings-nav-title {
+		padding: 4px 10px 8px;
+		font-family: var(--font-mono);
+		font-size: 11px;
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--fg-3);
+	}
+	.settings-tabs {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+	.settings-tab {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		height: 36px;
+		padding: 0 8px;
+		border-radius: 9px;
+		font-size: 13.5px;
+		color: var(--fg-2);
+		text-align: left;
+		transition:
+			background-color var(--fast) var(--ease-out),
+			color var(--fast) var(--ease-out);
+	}
+	.settings-tab:hover {
+		background: var(--hair);
+		color: var(--fg);
+	}
+	.settings-tab[aria-selected="true"] {
+		background: var(--surface-hover);
+		color: var(--fg);
+		font-weight: 500;
+	}
+	.settings-tab-icon {
+		display: grid;
+		place-items: center;
+		width: 24px;
+		height: 24px;
+		border-radius: 7px;
+		background: var(--surface);
+		box-shadow: inset 0 0 0 1px var(--hair-2);
+	}
+
+	/* PANE */
+
+	.settings-pane {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		min-height: 0;
+	}
+	.settings-pane-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 60px;
+		flex: none;
+		padding: 0 14px 0 28px;
+	}
+	.settings-pane-title {
+		font-size: 17px;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+	}
+	.settings-pane-body {
+		display: flex;
+		flex-direction: column;
+		gap: 22px;
+		flex: 1;
+		min-height: 0;
+		overflow-y: auto;
+		padding: 2px 28px 28px;
+		animation: fade-in 120ms var(--ease-out);
+	}
+	.settings-intro {
+		margin-bottom: -6px;
+		font-size: 13px;
+		color: var(--fg-2);
+	}
+	.settings-foot-note {
+		font-size: 12px;
+		color: var(--fg-3);
+	}
+	.settings-group-title {
+		margin: 0 0 8px 2px;
+		font-size: 13px;
+		font-weight: 600;
+	}
+	.settings-card {
+		padding: 0 16px;
+		border-radius: 12px;
+		background: var(--surface-2);
+		box-shadow: inset 0 0 0 1px var(--hair);
+	}
+	.settings-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px;
+		padding: 14px 0;
+	}
+	.settings-row + .settings-row {
+		box-shadow: 0 -1px 0 var(--hair);
+	}
+	.settings-row-text {
+		flex: 1;
+		min-width: 0;
+	}
+	.settings-row-label {
+		font-size: 13.5px;
+		font-weight: 500;
+	}
+	.settings-row-note {
+		margin-top: 2px;
+		font-size: 12px;
+		color: var(--fg-3);
+	}
+	.settings-row-note.is-bad {
+		color: var(--bad);
+	}
+	/* A segmented control sits on the card, so its track is a tint of the card. */
+	.settings-card .segmented {
+		flex: none;
+		background: var(--hair);
+	}
+	.settings-dialog .pill-button.small {
+		height: 30px;
+		padding: 0 14px;
+		font-size: 13px;
+		flex: none;
+	}
+	.settings-dialog .pill-button:disabled {
+		opacity: 0.45;
+		cursor: default;
+		transform: none;
+	}
+
+	/* MCP SERVERS */
+
+	.mcp-server {
+		align-items: flex-start;
+	}
+	.mcp-name {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 13.5px;
+		font-weight: 500;
+	}
+	.mcp-badge {
+		padding: 1px 7px;
+		border-radius: 999px;
+		font-size: 11px;
+		font-weight: 400;
+		color: var(--fg-3);
+		box-shadow: inset 0 0 0 1px var(--hair-2);
+	}
+	.mcp-url {
+		margin-top: 2px;
+		overflow: hidden;
+		font-family: var(--font-mono);
+		font-size: 12px;
+		color: var(--fg-3);
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+	.mcp-status {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		margin-top: 7px;
+		font-size: 12.5px;
+		color: var(--fg-2);
+	}
+	button.mcp-status {
+		height: 24px;
+		margin-left: -7px;
+		padding: 0 7px;
+		border-radius: 7px;
+		transition: background-color var(--fast) var(--ease-out);
+	}
+	button.mcp-status:not(:disabled):hover {
+		background: var(--surface-hover);
+		color: var(--fg);
+	}
+	.mcp-status-wrap {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.mcp-dot {
+		width: 7px;
+		height: 7px;
+		flex: none;
+		border-radius: 999px;
+		background: var(--ok);
+	}
+	.mcp-status.is-failed {
+		align-items: baseline;
+		color: var(--bad);
+	}
+	.mcp-status.is-failed .mcp-dot {
+		background: var(--bad);
+		transform: translateY(-1px);
+	}
+	.mcp-failure {
+		overflow-wrap: anywhere;
+	}
+	.mcp-chevron {
+		transition: transform var(--fast) var(--ease-out);
+	}
+	.mcp-status[aria-expanded="true"] .mcp-chevron {
+		transform: rotate(180deg);
+	}
+	.mcp-tools {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+		margin-top: 6px;
+		animation: fade-in 120ms var(--ease-out);
+	}
+	.mcp-tool {
+		padding: 2px 7px;
+		border-radius: 6px;
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+		color: var(--fg-2);
+		background: var(--hair);
+	}
+	.mcp-remove {
+		flex: none;
+		margin: -4px -6px 0 0;
+	}
+	.mcp-remove:hover {
+		color: var(--bad);
+	}
+	.mcp-confirm {
+		display: flex;
+		align-items: center;
+		gap: 2px;
+		flex: none;
+		margin-top: -4px;
+	}
+	.mcp-confirm-text {
+		margin-right: 4px;
+		font-size: 12.5px;
+		color: var(--fg-2);
+	}
+	.mcp-text-button {
+		height: 26px;
+		padding: 0 9px;
+		border-radius: 7px;
+		font-size: 12.5px;
+		font-weight: 500;
+		color: var(--fg-2);
+		transition: background-color var(--fast) var(--ease-out);
+	}
+	.mcp-text-button:hover {
+		background: var(--surface-hover);
+		color: var(--fg);
+	}
+	.mcp-text-button.is-danger,
+	.mcp-text-button.is-danger:hover {
+		color: var(--bad);
+	}
+	.mcp-pending {
+		flex: none;
+		font-size: 12.5px;
+		color: var(--fg-3);
+	}
+	.mcp-loading {
+		padding: 14px 0;
+		font-size: 13px;
+		color: var(--fg-3);
+	}
+	.mcp-loading.is-failed {
+		color: var(--bad);
+	}
+	.mcp-empty {
+		padding: 14px 0 16px;
+	}
+	.mcp-empty > .settings-row-note {
+		margin: 0;
+		font-size: 13px;
+		color: var(--fg-2);
+	}
+	.mcp-suggestion {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		margin-top: 12px;
+		padding: 10px 10px 10px 14px;
+		border: 1px dashed var(--hair-2);
+		border-radius: 10px;
+	}
+
+	/* ADD FORM */
+
+	.mcp-form {
+		display: grid;
+		gap: 6px;
+		padding: 14px 0 16px;
+	}
+	.mcp-form-row {
+		display: grid;
+		grid-template-columns: 170px minmax(0, 1fr);
+		align-items: end;
+		gap: 10px;
+	}
+	.mcp-form-row.is-token {
+		grid-template-columns: minmax(0, 1fr) auto;
+		margin-top: 8px;
+	}
+	.mcp-field {
+		display: grid;
+		gap: 6px;
+		min-width: 0;
+	}
+	.mcp-field-label {
+		font-size: 12.5px;
+		font-weight: 500;
+		color: var(--fg-2);
+	}
+	.mcp-input {
+		width: 100%;
+		height: 34px;
+		padding: 0 11px;
+		border-radius: 9px;
+		font-size: 13.5px;
+		color: var(--fg);
+		background: var(--surface);
+		box-shadow: inset 0 0 0 1px var(--hair-2);
+		outline: none;
+		transition: box-shadow var(--fast) var(--ease-out);
+	}
+	.mcp-input::placeholder {
+		color: var(--fg-3);
+	}
+	.mcp-input:focus {
+		box-shadow: inset 0 0 0 1px var(--fg-3);
+	}
+	.settings-dialog .mcp-submit {
+		height: 34px;
+	}
+	.mcp-form-error {
+		margin-top: 6px;
+		padding: 8px 11px;
+		border-radius: 9px;
+		font-size: 12.5px;
+		color: var(--bad);
+		background: color-mix(in srgb, var(--bad) 10%, transparent);
+		overflow-wrap: anywhere;
+	}
+
+	@media (max-width: 640px) {
+		.settings-dialog {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: auto minmax(0, 1fr);
+			height: min(640px, 90vh);
+		}
+		.settings-nav {
+			flex-direction: row;
+			align-items: center;
+			padding: 10px;
+			box-shadow: inset 0 -1px 0 var(--hair);
+		}
+		.settings-nav-title {
+			display: none;
+		}
+		.settings-tabs {
+			flex-direction: row;
+		}
+		.settings-pane-head {
+			padding-left: 18px;
+		}
+		.settings-pane-body {
+			padding: 2px 18px 20px;
+		}
+		.mcp-form-row {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.settings-row:not(.mcp-server) {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 10px;
+		}
+	}
+}

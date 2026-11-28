@@ -1,0 +1,38 @@
+{
+  "name": "rivet-claptraps",
+  "description": "Claptraps: background AI agents with Effect Cluster on Rivet Actors and Effect UI",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "vite build --config web/vite.config.ts",
+    "dev:web": "vite dev --config web/vite.config.ts",
+    "start": "node server/main.ts",
+    "start:local": "node --env-file-if-exists=.env server/local.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@effect/ai-anthropic": "4.1.5",
+    "@effect/platform-node": "4.1.5",
+    "@rivet-dev/effect-cluster": "0.1.0",
+    "@rivetkit/effect": "3.1.2-rc.9",
+    "effect": "4.1.5",
+    "rivetkit": "3.1.2-rc.9"
+  },
+  "devDependencies": {
+    "@effect/platform-browser": "4.1.5",
+    "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@87a704b",
+    "@effect/ui-devtools": "https://pkg.pr.new/Effect-TS/ui/@effect/ui-devtools@87a704b",
+    "@effect/ui-kit": "https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@87a704b",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^22.18.1",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.1"
+  },
+  "packageManager": "pnpm@11.18.0",
+  "engines": {
+    "node": ">=22.18"
+  }
+}

@@ -1,0 +1,34 @@
+/*
+ * A mascot is a 24 pixel canvas drawn at whole-number scales with crisp
+ * pixels. Its motion happens inside the canvas, in whole sprite pixels, so
+ * nothing here transforms it.
+ */
+@layer components {
+	.mascot {
+		display: block;
+		flex-shrink: 0;
+		image-rendering: pixelated;
+		touch-action: manipulation;
+		contain: strict;
+	}
+	.mascot-xs {
+		width: 24px;
+		height: 24px;
+	}
+	.mascot-sm {
+		width: 48px;
+		height: 48px;
+	}
+	.mascot-md {
+		width: 72px;
+		height: 72px;
+	}
+	.mascot-lg {
+		width: 96px;
+		height: 96px;
+	}
+	.mascot-xl {
+		width: 144px;
+		height: 144px;
+	}
+}

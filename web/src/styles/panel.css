@@ -1,0 +1,333 @@
+/*
+ * The claptrap panel: one column, no tabs. The claptrap on its tile with
+ * its name and state, then its schedule as an agenda, then the model.
+ */
+@layer components {
+	.panel-bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: var(--topbar-height);
+		padding: 0 14px 0 20px;
+		flex-shrink: 0;
+	}
+	.panel-kicker {
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--fg-3);
+	}
+
+	/* WHO */
+
+	.ident {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		padding: 4px 20px 22px;
+		border-bottom: 1px solid var(--hair);
+	}
+	.ident-tile {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 88px;
+		height: 88px;
+		flex-shrink: 0;
+		border-radius: 16px;
+		background: var(--surface);
+		box-shadow: inset 0 0 0 1px var(--hair);
+		transition: box-shadow var(--fast) var(--ease-out);
+	}
+	.ident-tile:hover,
+	.ident-tile[data-popup-open] {
+		box-shadow: inset 0 0 0 1px var(--hair-2);
+	}
+	.ident-edit {
+		position: absolute;
+		right: 6px;
+		bottom: 6px;
+		display: grid;
+		place-items: center;
+		width: 20px;
+		height: 20px;
+		border-radius: 6px;
+		background: var(--surface-2);
+		color: var(--fg-2);
+		opacity: 0;
+		transition: opacity var(--fast) var(--ease-out);
+	}
+	.ident-tile:hover .ident-edit,
+	.ident-tile:focus-visible .ident-edit,
+	.ident-tile[data-popup-open] .ident-edit {
+		opacity: 1;
+	}
+	.ident-text {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		min-width: 0;
+	}
+	.ident-name {
+		font-size: 20px;
+		font-weight: 600;
+		line-height: 1.2;
+		letter-spacing: -0.01em;
+	}
+	.ident-state {
+		display: flex;
+		align-items: center;
+		gap: 7px;
+		min-width: 0;
+		font-size: 13.5px;
+		color: var(--fg-2);
+	}
+	.ident-state-text {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.state-pip {
+		width: 7px;
+		height: 7px;
+		flex-shrink: 0;
+		border-radius: 2px;
+		background: var(--fg-3);
+	}
+	.ident-state[data-tone="working"] .state-pip {
+		background: var(--news);
+		animation: breathe 1.4s ease-in-out infinite;
+	}
+	.ident-state[data-tone="you"] {
+		color: var(--waiting);
+	}
+	.ident-state[data-tone="you"] .state-pip {
+		background: var(--waiting);
+	}
+	.ident-state[data-tone="resting"] .state-pip {
+		background: var(--ok);
+	}
+	.ident-state[data-tone="bad"] {
+		color: var(--bad);
+	}
+	.ident-state[data-tone="bad"] .state-pip {
+		background: var(--bad);
+	}
+	.ident-history {
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+		color: var(--fg-3);
+	}
+
+	/* SECTIONS */
+
+	.panel-body {
+		display: flex;
+		flex-direction: column;
+	}
+	.panel-section {
+		padding: 18px 20px 20px;
+		border-bottom: 1px solid var(--hair);
+	}
+	.section-head {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-bottom: 12px;
+	}
+	.section-title {
+		font-family: var(--font-mono);
+		font-size: 11px;
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--fg-2);
+	}
+	.section-count {
+		font-family: var(--font-mono);
+		font-size: 11px;
+		color: var(--fg-3);
+	}
+	.section-key {
+		margin-left: auto;
+	}
+	.panel-loading {
+		padding: 20px;
+		color: var(--fg-3);
+	}
+
+	/* THE AGENDA */
+
+	.agenda {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		margin: 0 -10px;
+	}
+	.agenda-item {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 8px 10px 10px;
+		border-radius: 10px;
+		transition: background-color var(--fast) var(--ease-out);
+	}
+	.agenda-item:hover,
+	.agenda-item:focus-within {
+		background: var(--surface);
+	}
+	.agenda-head {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		height: 28px;
+	}
+	.agenda-dot {
+		width: 8px;
+		height: 8px;
+		flex-shrink: 0;
+		border-radius: 999px;
+		background: var(--ok);
+	}
+	.agenda-item[data-enabled="false"] .agenda-dot {
+		background: none;
+		box-shadow: inset 0 0 0 1.5px var(--fg-3);
+	}
+	.agenda-time {
+		font-size: 14px;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+	}
+	.agenda-day {
+		font-size: 13px;
+		color: var(--fg-3);
+	}
+	.agenda-item[data-enabled="false"] .agenda-time {
+		font-weight: 500;
+		color: var(--fg-2);
+	}
+	/* The tools sit at the end of the time line and show on hover or focus, so the list stays calm. */
+	.agenda-actions {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-left: auto;
+	}
+	/* Remove shows on hover or focus; the switch always shows, so the on or off state is always visible. */
+	.agenda-actions .tool-button {
+		opacity: 0;
+		transition: opacity var(--fast) var(--ease-out);
+	}
+	.agenda-item:hover .agenda-actions .tool-button,
+	.agenda-item:focus-within .agenda-actions .tool-button {
+		opacity: 1;
+	}
+	@media (hover: none) {
+		.agenda-actions .tool-button {
+			opacity: 1;
+		}
+	}
+	.tool-button.is-danger:hover {
+		color: var(--bad);
+	}
+	.agenda-task {
+		padding-left: 16px;
+		font-size: 14px;
+		line-height: 1.45;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		overflow-wrap: anywhere;
+	}
+	.agenda-item[data-enabled="false"] .agenda-task {
+		color: var(--fg-2);
+	}
+	.agenda-every {
+		display: inline-flex;
+		align-items: center;
+		align-self: flex-start;
+		gap: 5px;
+		margin-left: 16px;
+		font-size: 12px;
+		color: var(--fg-3);
+	}
+	.agenda-empty {
+		display: flex;
+		gap: 10px;
+		padding: 12px 14px;
+		border-radius: 10px;
+		box-shadow: inset 0 0 0 1px var(--hair);
+		font-size: 13.5px;
+		line-height: 1.45;
+		color: var(--fg-2);
+	}
+	.agenda-empty .icon-sm {
+		margin-top: 2px;
+		color: var(--fg-3);
+	}
+
+	/* THE MODEL */
+
+	.model-list {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		margin: 0 -8px;
+	}
+	.model-option {
+		display: flex;
+		align-items: flex-start;
+		gap: 12px;
+		padding: 8px;
+		border-radius: 9px;
+		text-align: left;
+		transition: background-color var(--fast) var(--ease-out);
+	}
+	.model-option:hover {
+		background: var(--surface);
+	}
+	.model-radio {
+		display: grid;
+		place-items: center;
+		width: 16px;
+		height: 16px;
+		flex-shrink: 0;
+		margin-top: 2px;
+		border-radius: 5px;
+		box-shadow: inset 0 0 0 1.5px var(--fg-3);
+	}
+	.model-option[aria-checked="true"] .model-radio {
+		box-shadow: inset 0 0 0 1.5px var(--fg);
+	}
+	.model-option[aria-checked="true"] .model-radio::after {
+		content: "";
+		width: 8px;
+		height: 8px;
+		border-radius: 2px;
+		background: var(--fg);
+	}
+	.model-text {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+	.model-name {
+		font-size: 14px;
+		font-weight: 500;
+	}
+	.model-note {
+		font-size: 12.5px;
+		color: var(--fg-3);
+	}
+}
+
+@layer components {
+	.effort {
+		margin-top: 16px;
+	}
+	.section-head.is-sub {
+		margin-bottom: 8px;
+	}
+}

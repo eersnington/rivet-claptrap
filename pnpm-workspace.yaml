@@ -1,0 +1,28 @@
+strictDepBuilds: false
+allowBuilds:
+  cbor-extract: true
+  esbuild: true
+onlyBuiltDependencies:
+  - cbor-extract
+  - esbuild
+minimumReleaseAgeExclude:
+  - '@rivetkit/effect@3.1.2-rc.9'
+  - '@rivetkit/engine-api-full@3.1.2-rc.9'
+  - '@rivetkit/engine-cli-darwin-arm64@3.1.2-rc.9'
+  - '@rivetkit/engine-cli-darwin-x64@3.1.2-rc.9'
+  - '@rivetkit/engine-cli-linux-arm64-musl@3.1.2-rc.9'
+  - '@rivetkit/engine-cli-linux-x64-musl@3.1.2-rc.9'
+  - '@rivetkit/engine-cli@3.1.2-rc.9'
+  - '@rivetkit/engine-envoy-protocol@3.1.2-rc.9'
+  - '@rivetkit/rivetkit-napi-darwin-arm64@3.1.2-rc.9'
+  - '@rivetkit/rivetkit-napi-darwin-x64@3.1.2-rc.9'
+  - '@rivetkit/rivetkit-napi-linux-arm64-gnu@3.1.2-rc.9'
+  - '@rivetkit/rivetkit-napi-linux-arm64-musl@3.1.2-rc.9'
+  - '@rivetkit/rivetkit-napi-linux-x64-gnu@3.1.2-rc.9'
+  - '@rivetkit/rivetkit-napi-linux-x64-musl@3.1.2-rc.9'
+  - '@rivetkit/rivetkit-napi@3.1.2-rc.9'
+  - '@rivetkit/rivetkit-wasm@3.1.2-rc.9'
+  - '@rivetkit/traces@3.1.2-rc.9'
+  - '@rivetkit/virtual-websocket@3.1.2-rc.9'
+  - '@rivetkit/workflow-engine@3.1.2-rc.9'
+  - rivetkit@3.1.2-rc.9

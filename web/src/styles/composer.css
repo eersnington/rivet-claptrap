@@ -1,0 +1,377 @@
+/* The composer: one rounded field with a plus on the left and a round send button on the right. */
+@layer components {
+	.dock {
+		flex-shrink: 0;
+		max-width: calc(var(--column) + 48px);
+		width: 100%;
+		margin: 0 auto;
+		padding: 8px 24px 20px;
+	}
+	.composer {
+		display: flex;
+		align-items: flex-end;
+		gap: 8px;
+		padding: 7px;
+		border-radius: 26px;
+		background: var(--surface);
+		box-shadow: inset 0 0 0 1px var(--hair-2);
+		transition: box-shadow var(--medium) var(--ease-out);
+	}
+	.composer:focus-within {
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 26%, transparent);
+	}
+	.composer[data-variant="hero"] {
+		padding: 9px 9px 9px 18px;
+		border-radius: 28px;
+	}
+	.composer-input {
+		flex: 1;
+		min-width: 0;
+		min-height: 38px;
+		max-height: 40vh;
+		padding: 8px 4px 8px 6px;
+		resize: none;
+		field-sizing: content;
+		background: transparent;
+		font-size: calc(15.5px * var(--text-scale, 1));
+		line-height: 1.45;
+		outline: none;
+	}
+	.composer-input::placeholder {
+		color: var(--fg-3);
+	}
+	.composer-plus {
+		display: grid;
+		place-items: center;
+		width: 38px;
+		height: 38px;
+		flex-shrink: 0;
+		border-radius: 999px;
+		background: var(--surface-2);
+		color: var(--fg-2);
+		transition:
+			background-color var(--fast) var(--ease-out),
+			color var(--fast) var(--ease-out),
+			transform var(--medium) var(--ease-out);
+	}
+	.composer-plus:hover {
+		background: var(--surface-hover);
+		color: var(--fg);
+	}
+	.send-button {
+		display: grid;
+		place-items: center;
+		width: 38px;
+		height: 38px;
+		flex-shrink: 0;
+		border-radius: 999px;
+		background: var(--primary);
+		color: var(--on-primary);
+		transition:
+			opacity var(--fast) var(--ease-out),
+			transform var(--fast) var(--ease-out),
+			background-color var(--fast) var(--ease-out);
+	}
+	.send-button:hover:not(:disabled) {
+		transform: scale(1.05);
+	}
+	.send-button:active:not(:disabled) {
+		transform: scale(0.94);
+	}
+	.send-button:disabled {
+		opacity: 0.25;
+	}
+	.send-button.is-stop {
+		animation: pop-in 260ms var(--ease-spring);
+	}
+}
+
+@media (max-width: 760px) {
+	.dock {
+		padding: 6px 12px 14px;
+	}
+}
+
+@layer components {
+
+	/* Messages queued behind the running turn, stacked above the composer. */
+	.queued {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		margin: 0 10px 8px;
+	}
+	.queued-item {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 38px;
+		padding: 4px 6px 4px 12px;
+		border-radius: 14px;
+		background: var(--surface);
+		box-shadow: inset 0 0 0 1px var(--hair);
+		font-size: 14px;
+		animation: rise 280ms var(--ease-out) both;
+	}
+	.queued-item.is-sending {
+		opacity: 0.6;
+	}
+	.queued-index {
+		display: inline-grid;
+		place-items: center;
+		width: 20px;
+		height: 20px;
+		flex-shrink: 0;
+		border-radius: 6px;
+		background: var(--surface-2);
+		font-size: 11.5px;
+		color: var(--fg-2);
+	}
+	.queued-text {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
+
+/* A question from the claptrap, docked right above the composer and answered by number keys. */
+@layer components {
+	.ask-dock {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		margin: 0 14px;
+		padding: 12px 14px 12px;
+		border-radius: 16px 16px 0 0;
+		background: var(--surface);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--waiting) 45%, transparent);
+		animation: dock-in 150ms var(--ease-out) both;
+	}
+	.ask-dock-head {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		min-width: 0;
+		font-size: 12.5px;
+	}
+	.ask-dock-who {
+		font-weight: 600;
+		color: var(--waiting);
+	}
+	.ask-dock-hint {
+		margin-left: auto;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		color: var(--fg-3);
+	}
+	.ask-dock-question {
+		max-height: 7.5em;
+		overflow-y: auto;
+		font-size: calc(14.5px * var(--text-scale, 1));
+		line-height: 1.5;
+		overflow-wrap: anywhere;
+	}
+	.ask-dock-choices {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+	.ask-choice {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		max-width: 100%;
+		height: 32px;
+		padding: 0 12px 0 5px;
+		border-radius: 9px;
+		background: var(--surface-2);
+		font-size: 14px;
+		transition:
+			background-color var(--fast) var(--ease-out),
+			box-shadow var(--fast) var(--ease-out);
+	}
+	.ask-choice:hover {
+		background: var(--surface-hover);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--waiting) 50%, transparent);
+	}
+	.ask-choice:active {
+		transform: translateY(1px);
+	}
+	.ask-choice-key {
+		display: inline-grid;
+		place-items: center;
+		width: 22px;
+		height: 22px;
+		flex-shrink: 0;
+		border-radius: 6px;
+		background: color-mix(in srgb, var(--waiting) 18%, transparent);
+		font-family: var(--font-mono);
+		font-size: 12px;
+		font-weight: 600;
+		color: var(--waiting);
+	}
+	.ask-choice-text {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.dock[data-asking="true"] .composer {
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--waiting) 45%, transparent);
+	}
+}
+
+@keyframes dock-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+}
+
+@media (max-width: 560px) {
+	.ask-dock {
+		margin: 0 6px;
+	}
+	.ask-dock-hint {
+		display: none;
+	}
+}
+
+/* Images in the composer: a row of thumbnails above the field. */
+@layer components {
+	.composer {
+		flex-wrap: wrap;
+	}
+	.attachment-tray {
+		flex-basis: 100%;
+		padding: 4px 4px 2px;
+	}
+	.attachment-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+	.attachment {
+		position: relative;
+		animation: fade-in 140ms var(--ease-out);
+	}
+	.attachment-thumb {
+		position: relative;
+		display: block;
+		width: 58px;
+		height: 58px;
+		border-radius: 12px;
+		overflow: hidden;
+		background: var(--surface-2);
+	}
+	.attachment-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.attachment[data-state="uploading"] .attachment-img {
+		opacity: 0.6;
+	}
+	/* The ring is drawn over the thumbnail; it fills as the upload goes and fades once it is done. */
+	.upload-ring {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+		transition: opacity 200ms var(--ease-out);
+	}
+	.upload-ring rect {
+		fill: none;
+		stroke: #fff;
+		stroke-width: 2;
+		transition: stroke-dashoffset 160ms linear;
+	}
+	.upload-ring[data-state="ready"] {
+		opacity: 0;
+	}
+	.upload-ring[data-state="failed"] rect {
+		stroke: var(--bad);
+		stroke-dashoffset: 0;
+	}
+	.attachment-thumb:hover .attachment-img {
+		opacity: 0.85;
+	}
+	.attachment-remove {
+		position: absolute;
+		top: -6px;
+		right: -6px;
+		display: grid;
+		place-items: center;
+		width: 20px;
+		height: 20px;
+		border-radius: 999px;
+		background: var(--surface-hover);
+		box-shadow: 0 0 0 2px var(--surface);
+		color: var(--fg);
+		opacity: 0;
+		transition: opacity var(--fast) var(--ease-out);
+	}
+	.attachment:hover .attachment-remove,
+	.attachment-remove:focus-visible {
+		opacity: 1;
+	}
+	@media (hover: none) {
+		.attachment-remove {
+			opacity: 1;
+		}
+	}
+	.attachment-error {
+		padding: 6px 2px 0;
+		font-size: 12.5px;
+		color: var(--bad);
+	}
+
+	/* The card of one image: a large preview over its name, type and tools. */
+	.attachment-card {
+		width: 320px;
+		padding: 8px;
+		border-radius: 14px;
+		background: var(--surface);
+		box-shadow: var(--popover-shadow);
+		outline: none;
+	}
+	.attachment-card-preview {
+		display: grid;
+		place-items: center;
+		width: 100%;
+		height: 220px;
+		border-radius: 9px;
+		background: var(--bg);
+		overflow: hidden;
+		cursor: zoom-in;
+	}
+	.attachment-card-preview img {
+		max-width: 100%;
+		max-height: 100%;
+		object-fit: contain;
+	}
+	.attachment-card-foot {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		padding: 8px 4px 2px 6px;
+	}
+	.attachment-card-text {
+		flex: 1;
+		min-width: 0;
+	}
+	.attachment-card-name {
+		font-size: 13.5px;
+		font-weight: 500;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.attachment-card-meta {
+		font-size: 12px;
+		color: var(--fg-3);
+	}
+}

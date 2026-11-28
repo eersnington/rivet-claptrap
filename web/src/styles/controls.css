@@ -1,0 +1,210 @@
+/* Buttons, switches and menus: soft, round and quick to answer a press. */
+@layer components {
+	.icon-button {
+		display: inline-grid;
+		place-items: center;
+		width: 34px;
+		height: 34px;
+		border-radius: 10px;
+		color: var(--fg-2);
+		transition:
+			background-color var(--fast) var(--ease-out),
+			color var(--fast) var(--ease-out),
+			transform var(--fast) var(--ease-out);
+	}
+	.icon-button.round {
+		border-radius: 999px;
+		background: var(--surface);
+		box-shadow: inset 0 0 0 1px var(--hair);
+	}
+	.icon-button.small {
+		width: 28px;
+		height: 28px;
+	}
+	.icon-button:hover {
+		background: var(--surface-hover);
+		color: var(--fg);
+	}
+	.icon-button:active {
+		transform: scale(0.94);
+	}
+
+	.pill-button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		height: 34px;
+		padding: 0 16px;
+		border-radius: 999px;
+		font-size: 14px;
+		font-weight: 500;
+		color: var(--fg);
+		box-shadow: inset 0 0 0 1px var(--hair-2);
+		transition:
+			background-color var(--fast) var(--ease-out),
+			transform var(--fast) var(--ease-out),
+			opacity var(--fast) var(--ease-out);
+	}
+	.pill-button:hover {
+		background: var(--surface-hover);
+	}
+	.pill-button:active {
+		transform: scale(0.97);
+	}
+	.pill-button.is-primary {
+		background: var(--primary);
+		color: var(--on-primary);
+		box-shadow: none;
+	}
+	.pill-button.is-primary:hover {
+		opacity: 0.88;
+	}
+	.pill-button.is-quiet {
+		height: 32px;
+		padding: 0 14px;
+		font-size: 13.5px;
+	}
+
+	.chip-button {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		height: 30px;
+		padding: 0 11px;
+		border-radius: 999px;
+		font-size: 13px;
+		color: var(--fg-2);
+		transition:
+			background-color var(--fast) var(--ease-out),
+			color var(--fast) var(--ease-out),
+			transform var(--fast) var(--ease-out);
+	}
+	.chip-button:hover {
+		background: var(--surface-2);
+		color: var(--fg);
+	}
+	.chip-button:active {
+		transform: scale(0.96);
+	}
+	.chip-button[data-copied="true"] {
+		color: var(--ok);
+	}
+
+	/* SWITCH */
+
+	.switch {
+		position: relative;
+		flex-shrink: 0;
+		width: 40px;
+		height: 24px;
+		border-radius: 999px;
+		background: var(--surface-hover);
+		box-shadow: inset 0 0 0 1px var(--hair);
+		transition: background-color var(--medium) var(--ease-out);
+	}
+	.switch[data-checked] {
+		background: var(--switch-on);
+		box-shadow: none;
+	}
+	.switch-thumb {
+		position: absolute;
+		top: 3px;
+		left: 3px;
+		width: 18px;
+		height: 18px;
+		border-radius: 999px;
+		background: #fff;
+		box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+		transition: transform var(--medium) var(--ease-spring);
+	}
+	.switch-thumb[data-checked] {
+		transform: translateX(16px);
+	}
+	.switch:active .switch-thumb {
+		width: 21px;
+	}
+	.switch:active .switch-thumb[data-checked] {
+		transform: translateX(13px);
+	}
+
+
+
+	/* SELECT */
+
+
+	/* MENU */
+
+	.menu-positioner,
+	.picker-positioner {
+		z-index: 50;
+	}
+}
+
+/* A square icon button for tools in a list or a card. Only its colour changes, so nothing beside it moves. */
+@layer components {
+	.tool-button {
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		flex-shrink: 0;
+		border-radius: 7px;
+		color: var(--fg-3);
+		transition:
+			background-color var(--fast) var(--ease-out),
+			color var(--fast) var(--ease-out);
+	}
+	.tool-button:hover {
+		background: var(--surface-2);
+		color: var(--fg);
+	}
+}
+
+/* A row of choices where one is on. The "on" segment changes colour only, so nothing moves. */
+@layer components {
+	.segmented {
+		display: inline-flex;
+		gap: 2px;
+		padding: 2px;
+		border-radius: 9px;
+		background: var(--surface-2);
+	}
+	.segmented.is-wide {
+		display: flex;
+	}
+	.segmented.is-wide .segment {
+		flex: 1;
+	}
+	.segment {
+		height: 26px;
+		white-space: nowrap;
+		padding: 0 10px;
+		border-radius: 7px;
+		font-size: 12.5px;
+		font-weight: 500;
+		color: var(--fg-2);
+		transition:
+			background-color 120ms var(--ease-out),
+			color 120ms var(--ease-out);
+	}
+	.segment:hover {
+		color: var(--fg);
+	}
+	.segment[aria-checked="true"] {
+		background: var(--surface);
+		color: var(--fg);
+		box-shadow: 0 0 0 1px var(--hair-2);
+	}
+}
+
+/* Text size: only the chat's reading text and the composer scale. */
+.app {
+	--text-scale: 1;
+}
+.app[data-text="small"] {
+	--text-scale: 0.92;
+}
+.app[data-text="large"] {
+	--text-scale: 1.12;
+}

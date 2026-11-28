@@ -1,0 +1,193 @@
+/* The answer's Markdown inside a bubble, its citations, and the word-by-word reveal. */
+@layer components {
+	.prose > * + * {
+		margin-top: 0.6em;
+	}
+	.prose strong {
+		font-weight: 600;
+	}
+	.prose .md-h2,
+	.prose .md-h3 {
+		font-weight: 600;
+		line-height: 1.35;
+	}
+	.prose .md-h2 {
+		font-size: calc(16px * var(--text-scale, 1));
+	}
+	.prose .md-h3 {
+		font-size: calc(15px * var(--text-scale, 1));
+	}
+	.prose .md-list {
+		padding-left: 1.25em;
+	}
+	.prose .md-ul {
+		list-style: disc;
+	}
+	.prose .md-ol {
+		list-style: decimal;
+	}
+	.prose li + li {
+		margin-top: 0.2em;
+	}
+	.prose li::marker {
+		color: var(--fg-3);
+	}
+	.prose .md-link {
+		color: var(--link);
+		text-decoration: none;
+	}
+	.prose .md-link:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.prose .md-code {
+		padding: 1px 5px;
+		border-radius: 6px;
+		background: color-mix(in srgb, var(--fg) 8%, transparent);
+		font-family: var(--font-mono);
+		font-size: 0.88em;
+	}
+	.prose .md-pre {
+		padding: 12px 14px;
+		overflow-x: auto;
+		border-radius: 12px;
+		background: color-mix(in srgb, var(--fg) 6%, transparent);
+		font-family: var(--font-mono);
+		font-size: calc(13px * var(--text-scale, 1));
+		line-height: 1.55;
+	}
+	.prose .md-quote {
+		padding-left: 12px;
+		border-left: 2px solid var(--hair-2);
+		color: var(--fg-2);
+	}
+	.prose .md-table-wrap {
+		overflow-x: auto;
+		margin: 0 -4px;
+	}
+	.prose .md-table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: calc(14px * var(--text-scale, 1));
+		font-variant-numeric: tabular-nums;
+	}
+	.prose .md-table th,
+	.prose .md-table td {
+		padding: 9px 12px;
+		text-align: left;
+		vertical-align: top;
+	}
+	.prose .md-table th {
+		font-weight: 500;
+		color: var(--fg-2);
+	}
+	.prose .md-table tr + tr td,
+	.prose .md-table tbody tr:first-child td {
+		border-top: 1px solid var(--hair);
+	}
+	.prose .md-rule {
+		border: 0;
+		border-top: 1px solid var(--hair);
+	}
+
+	/* A citation: a small number that previews its source. */
+	.cite {
+		position: relative;
+		display: inline-block;
+		vertical-align: 1px;
+		margin: 0 1px;
+	}
+	.cite-pill {
+		display: inline-grid;
+		place-items: center;
+		min-width: 18px;
+		height: 18px;
+		padding: 0 5px;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--fg) 10%, transparent);
+		font-size: 11px;
+		font-weight: 500;
+		color: var(--fg-2);
+		transition:
+			background-color var(--fast) var(--ease-out),
+			color var(--fast) var(--ease-out);
+	}
+	.cite-pill:hover,
+	.cite:focus-within .cite-pill {
+		background: var(--primary);
+		color: var(--on-primary);
+	}
+	.cite-card {
+		position: absolute;
+		bottom: calc(100% + 8px);
+		left: 50%;
+		z-index: 20;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		width: 280px;
+		padding: 12px 14px;
+		border-radius: 14px;
+		background: var(--surface);
+		box-shadow: var(--popover-shadow);
+		font-size: 13px;
+		line-height: 1.45;
+		opacity: 0;
+		pointer-events: none;
+		transform: translate(-50%, 4px);
+		transition:
+			opacity var(--fast) var(--ease-out),
+			transform var(--medium) var(--ease-out);
+	}
+	.cite:hover .cite-card,
+	.cite:focus-within .cite-card {
+		opacity: 1;
+		transform: translate(-50%, 0);
+		transition-delay: 120ms;
+	}
+	.cite-card-host {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		font-size: 12px;
+		color: var(--fg-3);
+	}
+	.cite-card-title {
+		font-weight: 600;
+	}
+	.cite-card-text {
+		color: var(--fg-2);
+		display: -webkit-box;
+		-webkit-line-clamp: 4;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	/* The answer that arrived while the page watched fades in word by word. */
+	[data-reveal="true"] .w {
+		animation: word-in 420ms var(--ease-out) both;
+	}
+	.caret {
+		display: inline-block;
+		width: 7px;
+		height: 1.05em;
+		margin-left: 2px;
+		vertical-align: -0.15em;
+		border-radius: 2px;
+		background: var(--fg-2);
+		animation: blink 1s steps(1) infinite;
+	}
+}
+
+@keyframes word-in {
+	from {
+		opacity: 0;
+		filter: blur(2px);
+	}
+}
+
+@keyframes blink {
+	50% {
+		opacity: 0;
+	}
+}

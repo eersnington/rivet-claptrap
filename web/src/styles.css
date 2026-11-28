@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+@import "./styles/controls.css";
+@import "./styles/shell.css";
+@import "./styles/thread.css";
+@import "./styles/prose.css";
+@import "./styles/composer.css";
+@import "./styles/home.css";
+@import "./styles/panel.css";
+@import "./styles/picker.css";
+@import "./styles/mascot.css";
+@import "./styles/keys.css";
+@import "./styles/settings.css";

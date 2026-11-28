@@ -1,0 +1,58 @@
+/* The home page: the next agent waiting for its task. */
+@layer components {
+	.home {
+		overflow-y: auto;
+	}
+	.home-inner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 100%;
+		max-width: 680px;
+		margin: auto;
+		padding: 72px 24px 48px;
+	}
+	.home-mascot {
+		display: grid;
+		place-items: center;
+		width: 144px;
+		height: 144px;
+	}
+	.home-meet {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-top: 10px;
+		font-size: 14px;
+		color: var(--fg-2);
+	}
+	.home-title {
+		margin-top: 22px;
+		font-size: 30px;
+		font-weight: 600;
+		letter-spacing: -0.022em;
+		line-height: 1.15;
+		text-align: center;
+	}
+	.home-sub {
+		max-width: 470px;
+		margin-top: 10px;
+		font-size: 15px;
+		color: var(--fg-2);
+		text-align: center;
+		text-wrap: balance;
+	}
+	.home-composer {
+		width: 100%;
+		margin-top: 28px;
+	}
+}
+
+@media (max-width: 760px) {
+	.home-inner {
+		padding-top: 64px;
+	}
+	.home-title {
+		font-size: 25px;
+	}
+}
