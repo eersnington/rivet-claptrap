@@ -128,7 +128,7 @@ export const parseInline = (text: string, streaming: boolean = false): ReadonlyA
 				plainFrom = index;
 				continue;
 			}
-			if (streaming && end === -1 && text.indexOf("\n", index + 2) === -1) {
+			if (streaming && end === -1 && !/\s/.test(text[index + 2] ?? " ") && text.indexOf("\n", index + 2) === -1) {
 				flush(index);
 				const rawInner = text.slice(index + 2);
 				const trimmed = rawInner.endsWith(char) ? rawInner.slice(0, -1) : rawInner;
@@ -150,7 +150,7 @@ export const parseInline = (text: string, streaming: boolean = false): ReadonlyA
 					plainFrom = index;
 					continue;
 				}
-				if (streaming && end === -1 && char === "*" && text.indexOf("\n", index + 1) === -1) {
+				if (streaming && end === -1 && char === "*" && !/\w/.test(before) && !/\s/.test(text[index + 1] ?? " ") && text.indexOf("\n", index + 1) === -1) {
 					flush(index);
 					const inner = text.slice(index + 1);
 					if (inner !== "") out.push({ _tag: "Em", children: parseInline(inner, true) });

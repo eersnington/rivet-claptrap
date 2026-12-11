@@ -49,6 +49,7 @@ export type ScrollMove = typeof ScrollMove.Type;
 /** How far one j or k press scrolls. */
 const SCROLL_LINE = 72;
 
+/** Scrolls the chat by a line, half a page, or to an end. */
 export const ScrollChat = Command.make("ScrollChat", { args: { move: ScrollMove } }, ({ move }) =>
 	Effect.sync(() => {
 		const root = document.querySelector(".chat-scroll");

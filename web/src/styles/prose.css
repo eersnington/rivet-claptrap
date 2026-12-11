@@ -181,8 +181,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.answer[data-streaming="true"] .bubble,
-	.answer[data-streaming="true"] .prose > * {
+	.answer[data-streaming="true"] .bubble {
 		transition: opacity 180ms var(--ease-out);
 		@starting-style {
 			opacity: 0;

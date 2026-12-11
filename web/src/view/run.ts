@@ -22,6 +22,7 @@ const MAX_SOURCE_CARDS = 4;
 /** The text a message carries when it has only images, which the bubble leaves out. */
 const IMAGES_ONLY_PROMPT = "(image)";
 
+/** Your message: its images above, then its text bubble. */
 const QuestionBubble = (h: H, prompt: string, attachments: ReadonlyArray<Attachment>): Node =>
 	h.div.key("question").class("row row-user").children(
 		h.div.class("user-stack").children(
@@ -30,6 +31,7 @@ const QuestionBubble = (h: H, prompt: string, attachments: ReadonlyArray<Attachm
 		),
 	);
 
+/** A run a routine started: no bubble from you, just the task it runs. */
 const RoutineLine = (h: H, name: string, task: string): Node =>
 	h.div.key("routine-lead").class("lead-line").children(
 		h.span.class("lead-name").children(name),
@@ -153,6 +155,10 @@ export const Run = (h: H, run: number, summary: RunSummary, context: RunContext)
 		);
 };
 
+/**
+ * A message that has no run yet: its bubble and a trail that waits. It has
+ * the key of the run it becomes, so the trail does not restart.
+ */
 export const PendingRun = (
 	h: H,
 	pending: PendingSend,

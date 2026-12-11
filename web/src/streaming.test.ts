@@ -71,6 +71,12 @@ describe("streaming markdown", () => {
 			},
 		]);
 
+		const intraWordAsterisk = parseMarkdown("Compute 2*3 = 6", { streaming: true });
+		assert.deepEqual(intraWordAsterisk, [{ _tag: "Paragraph", inlines: [{ _tag: "Text", text: "Compute 2*3 = 6" }] }]);
+
+		const spacedDoubleAsterisk = parseMarkdown("a ** b", { streaming: true });
+		assert.deepEqual(spacedDoubleAsterisk, [{ _tag: "Paragraph", inlines: [{ _tag: "Text", text: "a ** b" }] }]);
+
 		const linkPartial = parseMarkdown("Read [the docs](https://example.com/a", { streaming: true });
 		assert.deepEqual(linkPartial, [
 			{
@@ -408,6 +414,16 @@ describe("attachDomFollow lifecycle", () => {
 			assert.equal(node.dataset["following"], "false");
 
 			emit("wheel", { deltaY: 12, ctrlKey: false });
+			scrollTopValue = 440;
+			emit("scroll");
+			assert.equal(node.dataset["following"], "true");
+
+			emit("wheel", { deltaY: -12, ctrlKey: false });
+			scrollTopValue = 390;
+			emit("scroll");
+			assert.equal(node.dataset["following"], "false");
+
+			emit("keydown", { key: "End", shiftKey: false, ctrlKey: false, metaKey: false, altKey: false, target: node });
 			scrollTopValue = 440;
 			emit("scroll");
 			assert.equal(node.dataset["following"], "true");

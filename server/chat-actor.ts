@@ -218,7 +218,6 @@ export const chatActorLayer = Layer.unwrap(
 											return coalescer.push("reasoning", offset, delta);
 										}
 										case "text-delta": {
-											if (part.delta === "") return Effect.void;
 											const offset = text.length;
 											text += part.delta;
 											remember();

@@ -4,6 +4,7 @@ import { Favicon, type H, type Node } from "./shared.ts";
 
 interface RenderContext {
 	readonly h: H;
+	/** Citation number and source by normalized URL. */
 	readonly citations: ReadonlyMap<string, { readonly number: number; readonly source: RunSource }>;
 }
 
@@ -136,6 +137,11 @@ const blockView = (block: Block, ctx: RenderContext, showCaret: boolean): Node =
 	}
 };
 
+/**
+ * Splits an answer into bubbles: a short run of paragraphs shares one, and a
+ * table, a code block, a heading's section or a long list starts its own. An
+ * agent then speaks in a few short bubbles instead of one wall.
+ */
 export const bubbleGroups = (blocks: ReadonlyArray<Block>): ReadonlyArray<ReadonlyArray<Block>> => {
 	const groups: Array<Array<Block>> = [];
 	let current: Array<Block> = [];

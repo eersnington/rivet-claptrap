@@ -91,6 +91,14 @@ const readMetrics = (node: HTMLElement): ScrollMetrics => ({
 	clientHeight: node.clientHeight,
 });
 
+const isEditableTarget = (target: EventTarget | null): boolean => {
+	if (target === null || typeof target !== "object") return false;
+	const el = target as { readonly tagName?: string; readonly isContentEditable?: boolean };
+	if (el.isContentEditable === true) return true;
+	const tag = el.tagName?.toUpperCase();
+	return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+};
+
 const isPointOnScrollbar = (node: HTMLElement, event: PointerEvent): boolean => {
 	const rect = typeof node.getBoundingClientRect === "function" ? node.getBoundingClientRect() : null;
 	if (rect === null) return false;
@@ -234,6 +242,17 @@ export const attachDomFollow = (node: HTMLElement): FollowHandle => {
 		clearSmoothGuard();
 	};
 
+	const handleKeyDown = (event: KeyboardEvent) => {
+		if (event.ctrlKey || event.metaKey || event.altKey || isEditableTarget(event.target)) return;
+		if (event.key === "End" || event.key === "PageDown" || event.key === "ArrowDown" || (event.key === " " && !event.shiftKey)) {
+			dispatch({ _tag: "WheelDown" });
+			return;
+		}
+		if (event.key === "Home" || event.key === "PageUp" || event.key === "ArrowUp" || (event.key === " " && event.shiftKey)) {
+			dispatch({ _tag: "WheelUp", scrollable: isScrollable(readMetrics(node)) });
+		}
+	};
+
 	const handleScroll = () => {
 		const metrics = readMetrics(node);
 		const isProgrammatic =
@@ -269,9 +288,11 @@ export const attachDomFollow = (node: HTMLElement): FollowHandle => {
 		["scroll", handleScroll as EventListener],
 		["scrollend", handleScrollEnd as EventListener],
 	];
+	const keyTarget: EventTarget = typeof window !== "undefined" ? window : node;
 
 	syncDataset();
 	for (const [type, listener] of boundListeners) node.addEventListener(type, listener, { passive: true });
+	keyTarget.addEventListener("keydown", handleKeyDown as EventListener, { passive: true });
 	resizeObserver.observe(node);
 	observeContent();
 	mutationObserver.observe(node, { childList: true });
@@ -304,6 +325,7 @@ export const attachDomFollow = (node: HTMLElement): FollowHandle => {
 			mutationObserver.disconnect();
 			resizeObserver.disconnect();
 			for (const [type, listener] of boundListeners) node.removeEventListener(type, listener);
+			keyTarget.removeEventListener("keydown", handleKeyDown as EventListener);
 			if (clearDataset) delete node.dataset["following"];
 		},
 	};
