@@ -183,12 +183,7 @@ const withChat = (
 		},
 	);
 
-/**
- * Live events and `GetChat` can overlap. Keep one item for each `seq`. An
- * answer that arrives as a live event fades in. A saved reply ends the model
- * call in memory, and a run's first entry ends the send that waited for it.
- */
-const withItems = (chat: ChatState, added: ReadonlyArray<TranscriptItem>, isLive: boolean): ChatState => {
+const withItems = (chat: ChatState, added: ReadonlyArray<TranscriptItem>): ChatState => {
 	const bySeq = new Map(chat.items.map((item) => [item.seq, item]));
 	for (const item of added) bySeq.set(item.seq, item);
 	const items = [...bySeq.values()].sort((a, b) => a.seq - b.seq);
@@ -201,16 +196,12 @@ const withItems = (chat: ChatState, added: ReadonlyArray<TranscriptItem>, isLive
 					(entry._tag === "Thinking" && entry.step > live.step) ||
 					entry._tag === "Ended"),
 		);
-	const answers = added.flatMap(({ run, entry }) =>
-		isLive && entry._tag === "Assistant" && entry.calls.length === 0 && !chat.liveAnswers.includes(run) ? [run] : [],
-	);
 	const ended = added.flatMap(({ run, entry }) => (entry._tag === "Ended" ? [run] : []));
 	return {
 		...chat,
 		items,
 		maybeLive: Option.filter(chat.maybeLive, (live) => !endsLive(live)),
 		maybePending: added.some(({ entry }) => entry._tag === "User") ? Option.none() : chat.maybePending,
-		liveAnswers: [...chat.liveAnswers, ...answers],
 		maybeStopping: Option.filter(chat.maybeStopping, (run) => !ended.includes(run)),
 	};
 };
@@ -956,7 +947,7 @@ export const update = (model: Model, message: Message): UpdateReturn =>
 			andThen(
 				withChat(model, chatKey, (chat) => {
 					const isFirstLoad = chat.load._tag !== "Ready";
-					const loaded = withItems(chat, items, false);
+					const loaded = withItems(chat, items);
 					const recent = recentOf(model, chatKey, items);
 					return {
 						chat: { ...loaded, load: ChatLoad.Ready(), maybeLive: newerLive(loaded.maybeLive, maybeLive) },
@@ -984,8 +975,8 @@ export const update = (model: Model, message: Message): UpdateReturn =>
 			withChat(model, chatKey, (chat) => ({ chat: { ...chat, connection: ConnectionState.Disconnected({ error }) } })),
 		AppendedItem: ({ chatKey, item }) =>
 			withChat(model, chatKey, (chat) => ({
-				chat: withItems(chat, [item], true),
-				commands: [ScrollToEnd.make({ smooth: true, onlyIfNear: true })],
+				chat: withItems(chat, [item]),
+				commands: [ScrollToEnd.make({ smooth: false, onlyIfNear: true })],
 			})),
 		ReceivedToken: ({ chatKey, ...delta }) => withChat(model, chatKey, (chat) => withDelta(chat, "text", delta)),
 		ReceivedReasoning: ({ chatKey, ...delta }) => withChat(model, chatKey, (chat) => withDelta(chat, "reasoning", delta)),

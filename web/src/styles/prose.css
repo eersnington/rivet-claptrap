@@ -63,11 +63,14 @@
 	}
 	.prose .md-table-wrap {
 		overflow-x: auto;
+		max-width: 100%;
 		margin: 0 -4px;
 	}
 	.prose .md-table {
 		width: 100%;
 		border-collapse: collapse;
+		overflow-wrap: normal;
+		word-break: normal;
 		font-size: calc(14px * var(--text-scale, 1));
 		font-variant-numeric: tabular-nums;
 	}
@@ -76,6 +79,8 @@
 		padding: 9px 12px;
 		text-align: left;
 		vertical-align: top;
+		max-width: 24rem;
+		overflow-wrap: break-word;
 	}
 	.prose .md-table th {
 		font-weight: 500;
@@ -163,26 +168,25 @@
 		overflow: hidden;
 	}
 
-	/* The answer that arrived while the page watched fades in word by word. */
-	[data-reveal="true"] .w {
-		animation: word-in 420ms var(--ease-out) both;
-	}
 	.caret {
 		display: inline-block;
-		width: 7px;
+		width: 2px;
 		height: 1.05em;
 		margin-left: 2px;
 		vertical-align: -0.15em;
-		border-radius: 2px;
+		border-radius: 1px;
 		background: var(--fg-2);
 		animation: blink 1s steps(1) infinite;
 	}
 }
 
-@keyframes word-in {
-	from {
-		opacity: 0;
-		filter: blur(2px);
+@media (prefers-reduced-motion: no-preference) {
+	.answer[data-streaming="true"] .bubble,
+	.answer[data-streaming="true"] .prose > * {
+		transition: opacity 180ms var(--ease-out);
+		@starting-style {
+			opacity: 0;
+		}
 	}
 }
 

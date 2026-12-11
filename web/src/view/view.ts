@@ -3,6 +3,7 @@ import { Option } from "effect";
 import { IMAGE_TYPES } from "../command.ts";
 import { Message } from "../message.ts";
 import { activeRunOf, type ChatState, isChatBusy, mascotOfChat, type Model } from "../model.ts";
+import { FollowScroll } from "../scroll-follow.ts";
 import { AskDock, Composer, ModeHint } from "./composer.ts";
 import { Icon, IconView } from "./icon.ts";
 import { ChatHeader, SidebarButtons } from "./header.ts";
@@ -96,7 +97,7 @@ const DropZone = (h: H, page: ReadonlyArray<Node>): Node =>
 const ChatPage = (h: H, model: Model, chat: ChatState): ReadonlyArray<Node> => [
 	h.main.class("chat").children(
 		ChatHeader(h, model, chat),
-		h.div.class("chat-scroll").children(Thread(h, model, chat)),
+		h.div.class("chat-scroll").onMount(FollowScroll({ chatKey: chat.key })).children(Thread(h, model, chat)),
 		...Dock(h, model, chat),
 	),
 	model.isPanelOpen && chat.load._tag === "Ready" && AgentPanel(h, model, chat),

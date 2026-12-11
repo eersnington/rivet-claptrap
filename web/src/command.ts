@@ -11,6 +11,7 @@ import { mcpCommandsLayer } from "./mcp.ts";
 import { COPIED_FOR, RECENT_STORAGE_KEY, SETTINGS_STORAGE_KEY, THEME_STORAGE_KEY } from "./constant.ts";
 import { Message } from "./message.ts";
 import { RecentChats, Settings, Theme } from "./model.ts";
+import { notifyChatScrollMove, pinChatScrollToEnd } from "./scroll-follow.ts";
 
 const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
@@ -48,11 +49,11 @@ export type ScrollMove = typeof ScrollMove.Type;
 /** How far one j or k press scrolls. */
 const SCROLL_LINE = 72;
 
-/** Scrolls the chat by a line, half a page, or to an end. */
 export const ScrollChat = Command.make("ScrollChat", { args: { move: ScrollMove } }, ({ move }) =>
 	Effect.sync(() => {
 		const root = document.querySelector(".chat-scroll");
 		if (root === null) return;
+		notifyChatScrollMove(root, move);
 		const half = Math.round(root.clientHeight / 2);
 		switch (move) {
 			case "down":
@@ -71,24 +72,15 @@ export const ScrollChat = Command.make("ScrollChat", { args: { move: ScrollMove 
 	}).pipe(Effect.as(Component.noop)),
 );
 
-/**
- * Scrolls the page to its end after the next paint. With `onlyIfNear`, it
- * scrolls only when the reader is already near the end, so it never pulls
- * someone away from what they read.
- */
+export const scrollChatToEnd = (smooth: boolean, onlyIfNear: boolean): boolean =>
+	pinChatScrollToEnd(document.querySelector(".chat-scroll"), smooth, onlyIfNear);
+
 export const ScrollToEnd = Command.make(
 	"ScrollToEnd",
 	{ args: { smooth: Schema.Boolean, onlyIfNear: Schema.Boolean } },
 	({ smooth, onlyIfNear }) =>
-		Effect.callback<void>((resume) => {
-			requestAnimationFrame(() => {
-				const root = document.querySelector(".chat-scroll") ?? document.scrollingElement ?? document.documentElement;
-				const distance = root.scrollHeight - root.scrollTop - root.clientHeight;
-				if (!onlyIfNear || distance < 320) {
-					root.scrollTo({ top: root.scrollHeight, behavior: smooth ? "smooth" : "instant" });
-				}
-				resume(Effect.void);
-			});
+		Effect.sync(() => {
+			scrollChatToEnd(smooth, onlyIfNear);
 		}).pipe(Effect.as(Component.noop)),
 );
 

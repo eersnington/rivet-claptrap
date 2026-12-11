@@ -27,6 +27,7 @@ import {
 import { stepOf } from "../shared/steps.ts";
 import type { LiveTool, Streaming } from "../shared/transcript.ts";
 import { resultView } from "./agent/assistant-message.ts";
+import { makeDeltaCoalescer } from "./agent/delta-coalescer.ts";
 import { McpTools } from "./capabilities/mcp.ts";
 import { AgentTools } from "./capabilities/registry.ts";
 import { Conversation } from "./cluster-api.ts";
@@ -175,9 +176,16 @@ export const chatActorLayer = Layer.unwrap(
 							const remember = () => live.set(run, { step, text, reasoning, tools });
 							remember();
 
+							const coalescer = yield* makeDeltaCoalescer((chunk) =>
+								chunk.kind === "text"
+									? events.broadcast(Token, { run, step, offset: chunk.offset, delta: chunk.delta })
+									: events.broadcast(Reasoning, { run, step, offset: chunk.offset, delta: chunk.delta }),
+							);
+
 							/** A provider tool started or returned: show it, and tell the sidebar what the run does. */
 							const toolChanged = (tool: LiveTool) =>
 								Effect.gen(function* () {
+									yield* coalescer.flush;
 									tools = [...tools.filter((known) => known.id !== tool.id), tool];
 									remember();
 									yield* events.broadcast(ToolStreamed, { run, step, tool });
@@ -207,13 +215,14 @@ export const chatActorLayer = Layer.unwrap(
 											const offset = reasoning.length;
 											reasoning += delta;
 											remember();
-											return events.broadcast(Reasoning, { run, step, offset, delta });
+											return coalescer.push("reasoning", offset, delta);
 										}
 										case "text-delta": {
+											if (part.delta === "") return Effect.void;
 											const offset = text.length;
 											text += part.delta;
 											remember();
-											return events.broadcast(Token, { run, step, offset, delta: part.delta });
+											return coalescer.push("text", offset, part.delta);
 										}
 										case "tool-call":
 											if (part.providerExecuted !== true) return Effect.void;
@@ -233,13 +242,14 @@ export const chatActorLayer = Layer.unwrap(
 										}
 										case "finish":
 											paused = part.reason === "pause";
-											return Effect.void;
+											return coalescer.flush;
 										default:
 											return Effect.void;
 									}
 								}),
 								models.use(model, effort),
 								Effect.timeoutOption(Duration.millis(timeoutMs)),
+								Effect.ensuring(coalescer.close),
 							);
 
 							const stopped = yield* Deferred.isDone(stop);

@@ -128,9 +128,6 @@ export const ChatState = Schema.Struct({
 	maybeAgent: Schema.Option(AgentState),
 	/** An agent command or setting change failed. */
 	maybeAgentError: Schema.Option(Schema.String),
-	/** Runs whose answer arrived while this page watched, so it fades in. A loaded answer shows at once. */
-	liveAnswers: Schema.Array(Schema.Number),
-	/** The run that the page asked to stop. */
 	maybeStopping: Schema.Option(Schema.Number),
 });
 export type ChatState = typeof ChatState.Type;
@@ -147,7 +144,6 @@ export const emptyChatState = (key: string, load: ChatLoad): ChatState => ({
 	connection: ConnectionState.Connecting(),
 	maybeAgent: Option.none(),
 	maybeAgentError: Option.none(),
-	liveAnswers: [],
 	maybeStopping: Option.none(),
 });
 

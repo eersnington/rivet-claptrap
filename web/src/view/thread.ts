@@ -95,11 +95,11 @@ export const Thread = (h: H, model: Model, chat: ChatState): Node => {
 					.map((hold, index) => ({ key: `hold-${index}-${hold.at}`, prompt: hold.prompt, attachments: hold.attachments })),
 			];
 			const lastIndex = runs.length - 1;
+			const stampFor = (startedAt: number, previousAt: number | undefined): string | null =>
+				previousAt === undefined || startedAt - previousAt > STAMP_GAP_MS ? formatStamp(startedAt, model.now) : null;
 			return h.div.class("thread").children(
 				...runs.map((view, index) => {
-					const before = runs[index - 1]?.items[0];
 					const startedAt = view.items[0]?.at ?? 0;
-					const isNewStretch = before === undefined || startedAt - before.at > STAMP_GAP_MS;
 					const isActive = view.run === activeRun;
 					return Run(h, view.run, summaries[index]!, {
 						chatKey: chat.key,
@@ -107,17 +107,22 @@ export const Thread = (h: H, model: Model, chat: ChatState): Node => {
 						now: model.now,
 						isLast: index === lastIndex && !hasPending,
 						isCopied: Option.contains(model.maybeCopiedKey, runKeyOf(chat.key, view.run)),
-						isAnswerLive: chat.liveAnswers.includes(view.run),
 						isStopping: Option.contains(chat.maybeStopping, view.run),
 						mascot,
-						stamp: isNewStretch ? formatStamp(startedAt, model.now) : null,
+						stamp: stampFor(startedAt, runs[index - 1]?.items[0]?.at),
 						waitingSteers: isActive ? waitingSteers : [],
 						maybeAsk: isActive ? Option.fromNullishOr(agent?.ask) : Option.none(),
 					});
 				}),
 				...Option.match(chat.maybePending, {
 					onNone: () => [],
-					onSome: (pending) => [PendingRun(h, pending, (runs.at(-1)?.run ?? 0) + 1, { now: model.now, mascot })],
+					onSome: (pending) => [
+						PendingRun(h, pending, (runs.at(-1)?.run ?? 0) + 1, {
+							now: model.now,
+							mascot,
+							stamp: stampFor(pending.at, runs.at(-1)?.items[0]?.at),
+						}),
+					],
 				}),
 				...(agent === undefined || hasPending ? [] : RestingLine(h, mascot, agent, model.now)),
 				...Option.match(chat.maybeSendError, {
