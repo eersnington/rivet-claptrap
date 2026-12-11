@@ -245,6 +245,9 @@
 		overflow-anchor: auto;
 		scrollbar-gutter: stable;
 	}
+	.chat-scroll[data-following="true"] {
+		overflow-anchor: none;
+	}
 	.only-narrow,
 	.only-collapsed {
 		display: none;

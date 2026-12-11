@@ -50,6 +50,7 @@
 		background: var(--bubble);
 	}
 	.bubble.is-wide {
+		width: 100%;
 		max-width: 100%;
 	}
 	.answer {
@@ -59,7 +60,7 @@
 		gap: 6px;
 		width: 100%;
 	}
-	.answer[data-final="false"] .bubble {
+	.answer .bubble {
 		animation: none;
 	}
 	.lead-line {
@@ -404,7 +405,9 @@
 	}
 	.answer-actions {
 		display: flex;
+		align-items: center;
 		gap: 2px;
+		min-height: 32px;
 		margin-left: -6px;
 	}
 

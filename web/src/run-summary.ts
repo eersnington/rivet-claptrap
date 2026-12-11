@@ -62,6 +62,7 @@ export interface RunSummary {
 	readonly answerText: string;
 	readonly answerBlocks: ReadonlyArray<Block>;
 	readonly isAnswerFinal: boolean;
+	readonly isAnswerStreaming: boolean;
 }
 
 const MAX_EXCERPT_CHARS = 240;
@@ -246,8 +247,9 @@ export const summarizeRun = (
 			addTool(tool, tool.output === null ? Option.none() : Option.some({ text: tool.output, isFailure: tool.isFailure }));
 		}
 	}
-	const answerText = ended === undefined ? (live?.text ?? "") : answer;
-	const answerBlocks = parseMarkdown(answerText);
+	const isAnswerStreaming = ended === undefined && live !== undefined && live.text !== "";
+	const answerText = isAnswerStreaming ? live.text : answer;
+	const answerBlocks = parseMarkdown(answerText, { streaming: isAnswerStreaming });
 
 	// Sources: cited ones first, in citation order, then the others that the agent read.
 	const known = [...read, ...found, ...earlierSources];
@@ -280,6 +282,7 @@ export const summarizeRun = (
 		answerText,
 		answerBlocks,
 		isAnswerFinal: ended !== undefined && answerText !== "",
+		isAnswerStreaming,
 	};
 };
 

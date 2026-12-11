@@ -24,7 +24,7 @@ const IMAGES_ONLY_PROMPT = "(image)";
 
 /** Your message: its images above, then its text bubble. */
 const QuestionBubble = (h: H, prompt: string, attachments: ReadonlyArray<Attachment>): Node =>
-	h.div.class("row row-user").children(
+	h.div.key("question").class("row row-user").children(
 		h.div.class("user-stack").children(
 			ImageStrip(h, attachments),
 			!(attachments.length > 0 && prompt === IMAGES_ONLY_PROMPT) && h.div.class("bubble bubble-user").children(prompt),
@@ -33,7 +33,7 @@ const QuestionBubble = (h: H, prompt: string, attachments: ReadonlyArray<Attachm
 
 /** A run a routine started: no bubble from you, just the task it runs. */
 const RoutineLine = (h: H, name: string, task: string): Node =>
-	h.div.class("lead-line").children(
+	h.div.key("routine-lead").class("lead-line").children(
 		h.span.class("lead-name").children(name),
 		h.span.class("lead-verb").children(" ran a routine: "),
 		h.span.class("lead-text").children(task),
@@ -81,15 +81,14 @@ const Actions = (h: H, runKey: string, summary: RunSummary, isCopied: boolean): 
 				.children(IconView(h, Icon.retry, "icon-sm"), h.span.children("Ask again")),
 	);
 
-const Answer = (h: H, summary: RunSummary, isAnswerLive: boolean): ReadonlyArray<Node> => {
-	if (summary.answerText.trim() === "") return [];
-	const reveal = summary.isAnswerFinal && isAnswerLive ? { text: summary.answerText } : undefined;
+const Answer = (h: H, summary: RunSummary): ReadonlyArray<Node> => {
+	if (summary.answerText.trim() === "" || summary.answerBlocks.length === 0) return [];
 	return [
 		h.div
-			.key(summary.isAnswerFinal ? "answer-final" : "answer-live")
-			.attrs({ "data-final": String(summary.isAnswerFinal), "data-reveal": String(reveal !== undefined) })
+			.key("answer")
+			.attrs({ "data-final": String(summary.isAnswerFinal), "data-streaming": String(summary.isAnswerStreaming) })
 			.class("answer")
-			.children(...AnswerBubbles(h, summary.answerBlocks, { sources: summary.sources, reveal, caret: !summary.isAnswerFinal })),
+			.children(...AnswerBubbles(h, summary.answerBlocks, { sources: summary.sources, caret: summary.isAnswerStreaming })),
 	];
 };
 
@@ -120,7 +119,6 @@ export interface RunContext {
 	readonly now: number;
 	readonly isLast: boolean;
 	readonly isCopied: boolean;
-	readonly isAnswerLive: boolean;
 	readonly isStopping: boolean;
 	readonly mascot: Mascot;
 	/** A time label above the run, when it starts a new stretch of the chat. */
@@ -138,11 +136,11 @@ export const Run = (h: H, run: number, summary: RunSummary, context: RunContext)
 		.attrs({ "data-last": String(context.isLast), "data-phase": summary.phase._tag })
 		.class("turn")
 		.children(
-			context.stamp !== null && h.p.class("stamp").children(context.stamp),
+			context.stamp !== null && h.p.key("stamp").class("stamp").children(context.stamp),
 			summary.from === "routine" ? RoutineLine(h, context.mascot.name, summary.prompt) : QuestionBubble(h, summary.prompt, summary.attachments),
 			...(summary.phase._tag === "Working" ? LiveChecks(h, summary.activities) : DoneTrail(h, summary.phase, summary.activities)),
 			...context.waitingSteers.map((steer) => SteerBubble(h, steer.key, steer.prompt, "waiting", steer.attachments)),
-			...Answer(h, summary, context.isAnswerLive),
+			...Answer(h, summary),
 			summary.phase._tag === "Working" &&
 				Option.isNone(context.maybeAsk) &&
 				LiveLine(h, {
@@ -161,8 +159,14 @@ export const Run = (h: H, run: number, summary: RunSummary, context: RunContext)
  * A message that has no run yet: its bubble and a trail that waits. It has
  * the key of the run it becomes, so the trail does not restart.
  */
-export const PendingRun = (h: H, pending: PendingSend, run: number, context: { readonly now: number; readonly mascot: Mascot }): Node =>
+export const PendingRun = (
+	h: H,
+	pending: PendingSend,
+	run: number,
+	context: { readonly now: number; readonly mascot: Mascot; readonly stamp: string | null },
+): Node =>
 	h.article.key(`run-${run}`).attrs({ "data-last": "true", "data-phase": "Working" }).class("turn").children(
+		context.stamp !== null && h.p.key("stamp").class("stamp").children(context.stamp),
 		QuestionBubble(h, pending.prompt, pending.attachments),
 		LiveLine(h, { mascot: context.mascot, face: "thinking", startedAt: pending.at, now: context.now, activities: [], isStopping: false }),
 	);
